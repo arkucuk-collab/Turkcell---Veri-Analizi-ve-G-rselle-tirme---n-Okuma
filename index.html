@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veri Analizi &amp; Görselleştirme · Ön Okuma</title>
+<style>
+  :root{
+    --navy:#1F3A5F; --orange:#ED7D31; --gold:#FFC000;
+    --teal:#1B7A8C; --burgundy:#722F37;
+    --ink:#2b2f36; --muted:#5c6470; --line:#e3e7ee; --soft:#f6f8fb;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.55;}
+  .wrap{max-width:860px; margin:0 auto; padding:0 24px;}
+
+  /* Üst bant */
+  .topbar{background:var(--navy); color:#fff; padding:14px 0;}
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:center; font-size:13px; letter-spacing:.06em;}
+  .topbar b{color:var(--gold);}
+
+  header.hero{padding:52px 0 40px; border-bottom:4px solid var(--gold);}
+  .kicker{color:var(--orange); font-size:13px; font-weight:bold; letter-spacing:.22em; text-transform:uppercase; margin-bottom:12px;}
+  h1{color:var(--navy); font-size:38px; line-height:1.15; margin-bottom:10px;}
+  .sub{color:var(--muted); font-size:17px; max-width:620px;}
+  .meta{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap;}
+  .meta div{font-size:13px; color:var(--muted);}
+  .meta b{display:block; color:var(--navy); font-size:15px;}
+
+  section{padding:40px 0; border-bottom:1px solid var(--line);}
+  h2{color:var(--navy); font-size:24px; margin-bottom:6px;}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:22px; font-style:italic;}
+  h3{color:var(--navy); font-size:16px; margin:18px 0 6px;}
+  p{margin-bottom:12px; font-size:15px;}
+
+  .eyebrow{font-size:12px; font-weight:bold; letter-spacing:.18em; color:var(--teal); text-transform:uppercase; margin-bottom:6px;}
+
+  /* Venn üçlüsü */
+  .trio{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px;}
+  .trio .card{border:1px solid var(--line); border-top:4px solid var(--navy); border-radius:8px; padding:16px; background:#fff;}
+  .trio .card:nth-child(2){border-top-color:var(--orange);}
+  .trio .card:nth-child(3){border-top-color:var(--burgundy);}
+  .trio b{color:var(--navy); display:block; margin-bottom:6px; font-size:15px;}
+  .trio p{font-size:13.5px; color:var(--muted); margin:0;}
+
+  /* 6 adım — altıgen hattı (imza öğe) */
+  .pipeline{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:26px 0 8px;}
+  .step{text-align:center;}
+  .hex{width:74px; height:64px; margin:0 auto 10px; position:relative; display:flex; align-items:center; justify-content:center;
+       background:var(--navy); color:#fff; font-weight:bold; font-size:22px;
+       clip-path:polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);}
+  .step:nth-child(n+5) .hex{background:var(--gold); color:var(--navy);}
+  .step b{display:block; color:var(--navy); font-size:13.5px; letter-spacing:.02em;}
+  .step span{display:block; font-size:12px; color:var(--muted); margin-top:3px; line-height:1.4;}
+  .ribbon{background:var(--navy); color:#fff; text-align:center; border-radius:6px; padding:10px 14px; margin-top:22px; font-size:14.5px; font-weight:bold;}
+  .ribbon i{color:var(--gold); font-style:normal;}
+
+  /* Vaka kutuları */
+  .facts{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:18px 0;}
+  .fact{background:var(--soft); border-radius:8px; padding:12px 10px; text-align:center;}
+  .fact span{display:block; font-size:11px; letter-spacing:.1em; color:var(--orange); font-weight:bold; text-transform:uppercase;}
+  .fact b{display:block; color:var(--navy); font-size:16px; margin-top:4px;}
+
+  blockquote{border-left:4px solid var(--gold); background:var(--soft); padding:16px 18px; border-radius:0 8px 8px 0; margin:16px 0; font-size:14.5px; color:var(--ink); font-style:italic;}
+  blockquote footer{margin-top:8px; font-style:normal; font-size:13px; color:var(--muted);}
+
+  .sheets{list-style:none; margin:10px 0 4px; display:grid; grid-template-columns:1fr 1fr; gap:8px 18px;}
+  .sheets li{font-size:14px; padding-left:26px; position:relative;}
+  .sheets li::before{content:attr(data-n); position:absolute; left:0; top:1px; width:19px; height:19px; border-radius:50%;
+    background:var(--navy); color:#fff; font-size:11px; font-weight:bold; display:flex; align-items:center; justify-content:center;}
+
+  /* Liste kartları */
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px;}
+  .panel{border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .panel h4{background:var(--burgundy); color:#fff; font-size:13px; letter-spacing:.12em; text-transform:uppercase; padding:10px 14px;}
+  .panel.ok h4{background:var(--teal);}
+  .panel ul{list-style:none; padding:12px 14px;}
+  .panel li{font-size:13.5px; padding:6px 0 6px 22px; position:relative; border-bottom:1px dashed var(--line);}
+  .panel li:last-child{border-bottom:none;}
+  .panel li::before{content:"✕"; position:absolute; left:0; color:var(--burgundy); font-weight:bold;}
+  .panel.ok li::before{content:"✓"; color:var(--teal);}
+
+  table{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
+  th{background:var(--navy); color:#fff; text-align:left; padding:9px 12px; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;}
+  td{padding:9px 12px; border-bottom:1px solid var(--line);}
+  tr:nth-child(even) td{background:var(--soft);}
+  td b{color:var(--navy);}
+
+  .note{background:#fff8e6; border:1px solid var(--gold); border-radius:8px; padding:14px 16px; font-size:14px; margin-top:16px;}
+  .note b{color:var(--navy);}
+
+  /* Hazırlık listesi */
+  .check{list-style:none; margin-top:8px;}
+  .check li{padding:10px 0 10px 32px; position:relative; border-bottom:1px dashed var(--line); font-size:14.5px;}
+  .check li::before{content:""; position:absolute; left:0; top:12px; width:16px; height:16px; border:2px solid var(--orange); border-radius:4px;}
+
+  footer.end{padding:28px 0 44px; text-align:center; color:var(--muted); font-size:12.5px;}
+  footer.end b{color:var(--navy);}
+
+  @media(max-width:680px){
+    h1{font-size:29px;}
+    .trio,.cols{grid-template-columns:1fr;}
+    .pipeline{grid-template-columns:repeat(3,1fr); row-gap:20px;}
+    .facts{grid-template-columns:repeat(2,1fr);}
+    .sheets{grid-template-columns:1fr;}
+  }
+  @media print{
+    .topbar{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    section{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>MCT · Management Centre Türkiye</span>
+    <span><b>TURKCELL AKADEMİ</b></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Eğitim Öncesi Ön Okuma</div>
+    <h1>Veri Analizi &amp; Görselleştirme</h1>
+    <p class="sub">Veriden içgörüye, içgörüden etkiye. Bu kısa okuma, eğitim gününde
+    anlatım süresini kısaltıp atölye çalışmalarına daha fazla zaman ayırmamızı sağlar.</p>
+    <div class="meta">
+      <div><b>~15 dk</b>okuma süresi</div>
+      <div><b>1 gün</b>yoğun eğitim</div>
+      <div><b>5G İlk 50 Gün</b>vaka çalışması</div>
+      <div><b>Excel · Gemini · Mural</b>kullanacağımız araçlar</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Bölüm 1</div>
+    <h2>Neden Analiz + Görselleştirme?</h2>
+    <p class="lead">İkna gücü, üç bileşenin kesişiminde doğar.</p>
+    <div class="trio">
+      <div class="card"><b>Veri</b><p>Doğru kaynak, doğru metrik, doğru zaman dilimi. Veri olmadan iddianın temeli yok.</p></div>
+      <div class="card"><b>Görselleştirme</b><p>Doğru grafik, gereksizlerden arınmış. Görsel olmadan veri sindirilemez.</p></div>
+      <div class="card"><b>Anlatı</b><p>Neden önemli, kime ne ifade ediyor, ne aksiyon istiyoruz. Anlatı olmadan hikâye yok.</p></div>
+    </div>
+    <p style="margin-top:14px; font-size:13px; color:var(--muted);">Kaynak: Brent Dykes, "Effective Data Storytelling" (Wiley, 2019)</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Bölüm 2</div>
+    <h2>Yöntemimiz: 6 Adımlı Reçete</h2>
+    <p class="lead">Gün boyunca her atölye bu hattın bir adımını işler — sırayla, atlamadan.</p>
+    <div class="pipeline">
+      <div class="step"><div class="hex">1</div><b>HAZIRLA</b><span>Veriyi temizle ve yapılandır</span></div>
+      <div class="step"><div class="hex">2</div><b>KEŞFET</b><span>Trend/anomali tara; problemi tanımla</span></div>
+      <div class="step"><div class="hex">3</div><b>ANALİZ ET</b><span>Açığı analiz et; çözüm fikri üret</span></div>
+      <div class="step"><div class="hex">4</div><b>SEÇ</b><span>Mesaja uygun grafiği seç</span></div>
+      <div class="step"><div class="hex">5</div><b>SADELEŞTİR</b><span>Gereksizi çıkar, mesajı vurgula</span></div>
+      <div class="step"><div class="hex">6</div><b>İLET</b><span>Tek slayt, tek karar, net talep</span></div>
+    </div>
+    <div class="ribbon">Ham Veriden <i>→</i> Net Probleme, Etkili Çözüme</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Bölüm 3</div>
+    <h2>Vakamız: 5G İlk 50 Gün</h2>
+    <p class="lead">Kurgusal senaryo, gerçekçi veri — sayılardan satışa.</p>
+
+    <p>Turkcell, 5G hizmetini <b>1 Nisan 2026</b>'da sahaya aldı. Bugün <b>20 Mayıs 2026</b>:
+    lansmanın 50. günündeyiz. Aboneler 4G'den 5G'ye geçiyor, kapsama iller arasında farklılaşıyor,
+    roaming hareketlendi, Superbox (FWA) talebi yükseliyor, kurumsalda network slicing pilotları
+    devrede — ve rakipler de boş durmuyor.</p>
+
+    <div class="facts">
+      <div class="fact"><span>Bugün</span><b>20 Mayıs 2026</b></div>
+      <div class="fact"><span>Lansman</span><b>1 Nisan · 50. gün</b></div>
+      <div class="fact"><span>Kapsama</span><b>81 il merkezi</b></div>
+      <div class="fact"><span>5G Abone</span><b>3,8 milyon</b></div>
+      <div class="fact"><span>Q2 Hedefi</span><b>9,5 milyon</b></div>
+    </div>
+
+    <blockquote>
+      «Her satış ekibi kendi sahasının ham dashboard verisini analiz etsin; 'sonraki 60 günde nereye
+      odaklanmalıyız?' sorusunu net bir içgörüyle yanıtlasın. Karmaşık tablo değil — doğru seçilmiş
+      tek bir grafik ve tek bir karar önerisi istiyorum.»
+      <footer>— CEO Ofisi → Satış Liderliği</footer>
+    </blockquote>
+
+    <h3>Veri setimiz: tek dosya, yedi sayfa</h3>
+    <p>Bayi sisteminin paylaştığı 8 sekmeli Excel dosyası (7 veri sayfası + 1 veri sözlüğü).
+    Grafik yok, sayı bol — görselleştirmek bize kalıyor.</p>
+    <ul class="sheets">
+      <li data-n="1"><b>Lansman Özet KPI</b> — abone, ARPU, veri trafiği, NPS</li>
+      <li data-n="2"><b>İl Bazlı Kapsama</b> — 81 il bazında dağılım</li>
+      <li data-n="3"><b>Segment Geçiş</b> — 4G→5G geçişleri ve ARPU</li>
+      <li data-n="4"><b>Roaming 5G Partners</b> — ülke/operatör bazlı kullanım</li>
+      <li data-n="5"><b>Superbox FWA Pipeline</b> — talep ve kurulum hattı</li>
+      <li data-n="6"><b>Slicing Pilot B2B</b> — kurumsal pilot denemeleri</li>
+      <li data-n="7"><b>Rekabet Snapshot</b> — Turkcell · TT · Vodafone</li>
+    </ul>
+
+    <h3>Göreviniz</h3>
+    <p>Gruplara ayrılacak, her grup kendi satış kanalının verisine odaklanacak
+    (Bireysel · Kurumsal/B2B · Roaming). Gün sonunda hedef: karar vericinin
+    <b>10 saniyede</b> anlayacağı, <b>tek grafik + tek karar önerisi</b> içeren bir yönetici slaytı —
+    ve onu sahnede 3 dakikada canlı savunmak.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Bölüm 4</div>
+    <h2>Günün Teorisinden Üç Kavram</h2>
+    <p class="lead">Bunları önceden tanırsanız, atölyede doğrudan uygulamaya geçeriz.</p>
+
+    <h3>1 · Veri kalitesi: beş yaygın sorun</h3>
+    <p>Analizin kalitesi, ham verinin kalitesiyle sınırlıdır. İlk atölyede şu beş hatayı arayacağız:
+    <b>eksik değer</b> (boş hücre), <b>tekrarlı kayıt</b>, <b>tutarsız birim</b> (bir yerde "Mn", başka yerde "bin"),
+    <b>aykırı değer</b> (bir ilde %120 kapsama — gerçek mi, hata mı?) ve <b>yanlış tip</b>
+    (sayı yerine metin girilmiş; hesaba katılamaz).</p>
+
+    <h3>2 · Dürüst görselleştirme</h3>
+    <div class="cols">
+      <div class="panel">
+        <h4>5 Tuzak</h4>
+        <ul>
+          <li>Sıfırdan başlamayan Y ekseni</li>
+          <li>Mesaja göre kırpılmış zaman aralığı</li>
+          <li>Tek segmenti bütünün hikâyesi gibi sunmak</li>
+          <li>3D dilimler, çarpıtılmış orantı</li>
+          <li>Eksik bağlam (mevsimsellik, baz etkisi)</li>
+        </ul>
+      </div>
+      <div class="panel ok">
+        <h4>5 Kural</h4>
+        <ul>
+          <li>Y eksenini sıfırdan başlat</li>
+          <li>Tüm zaman aralığını göster</li>
+          <li>Örneklemi başlıkta/altnotta belirt</li>
+          <li>Doğru tip + gerçek orantı</li>
+          <li>Bağlamı not olarak ekle</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>3 · Mesajına göre grafik seç</h3>
+    <table>
+      <tr><th>Ne söylemek istiyorsun?</th><th>Doğru grafik</th><th>5G örneği</th></tr>
+      <tr><td>Zaman içinde değişim</td><td><b>Çizgi</b></td><td>50 günde abone artışı (0 → 3,8M)</td></tr>
+      <tr><td>Kategorileri karşılaştır</td><td><b>Çubuk</b></td><td>Kanal bazında dönüşüm</td></tr>
+      <tr><td>Hedeften sapma</td><td><b>Referanslı çubuk</b></td><td>Gerçekleşen 3,8M / hedef 9,5M</td></tr>
+      <tr><td>İki değişken ilişkisi</td><td><b>Dağılım</b></td><td>ARPU ile churn ilişkisi</td></tr>
+      <tr><td>Değerlerin yayılımı</td><td><b>Histogram</b></td><td>81 ilin abone dağılımı</td></tr>
+    </table>
+
+    <div class="note"><b>3 Saniye Testi:</b> İzleyici 3 saniyede ana mesajı yakalayamıyorsa görsel fazla yüklüdür —
+    geri dön, sadeleştir. Gün boyunca her grafiğimizi bu testten geçireceğiz.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Bölüm 5</div>
+    <h2>Eğitim Günü İçin Hazırlık</h2>
+    <p class="lead">Ön bilgi gerekmiyor; kod yazmayacağız. Aşağıdakiler yeterli.</p>
+    <ul class="check">
+      <li><b>Dizüstü bilgisayarınızı</b> getirin (şarjlı, kablosuz ağa bağlanabilir durumda).</li>
+      <li><b>Google Gemini</b> hesabınıza giriş yapabildiğinizi kontrol edin — atölyelerde yapay zekâ destekli çalışacağız.</li>
+      <li><b>Mural</b>'a tarayıcıdan erişebildiğinizi doğrulayın — grup çıktılarımızı orada paylaşacağız.</li>
+      <li>Bu ön okumayı bitirin; özellikle <b>6 adımlı reçeteyi</b> ve <b>vaka senaryosunu</b> aklınızda tutun.</li>
+    </ul>
+    <div class="note"><b>Not:</b> Vaka verileri sentetiktir; eğitim amacıyla oluşturulmuştur ve gerçek Turkcell verisi değildir.</div>
+  </div>
+</section>
+
+<footer class="end">
+  <div class="wrap">
+    <p><b>Turkcell Akademi × MCT</b> · Veri Analizi &amp; Görselleştirme – Satış · Vaka: 5G İlk 50 Gün</p>
+    <p style="margin-top:6px;">Görüşmek üzere — gün sonunda ham veriden net karara giden yolu birlikte yürümüş olacağız.</p>
+  </div>
+</footer>
+
+</body>
+</html>
